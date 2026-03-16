@@ -1,0 +1,2476 @@
+openapi: 3.0.3
+info:
+  title: Workforce Hub
+  version: 1.0.0
+  description: API for axenditerp
+paths:
+  /api/auth/login/:
+    post:
+      operationId: api_auth_login_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenObtainPair'
+          description: ''
+  /api/auth/logout/:
+    post:
+      operationId: api_auth_logout_create
+      description: Clear refresh cookie on logout. If you use token blacklisting you
+        should also blacklist the refresh token.
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/auth/permissions/:
+    get:
+      operationId: api_auth_permissions_list
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Permission'
+          description: ''
+    post:
+      operationId: api_auth_permissions_create
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Permission'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Permission'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Permission'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Permission'
+          description: ''
+  /api/auth/permissions/{id}/:
+    get:
+      operationId: api_auth_permissions_retrieve
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this permission.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Permission'
+          description: ''
+    put:
+      operationId: api_auth_permissions_update
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this permission.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Permission'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Permission'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Permission'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Permission'
+          description: ''
+    patch:
+      operationId: api_auth_permissions_partial_update
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this permission.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPermission'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPermission'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPermission'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Permission'
+          description: ''
+    delete:
+      operationId: api_auth_permissions_destroy
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this permission.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/auth/refresh/:
+    post:
+      operationId: api_auth_refresh_create
+      description: |-
+        Refresh endpoint that reads refresh token from cookie when not provided in request data.
+        Returns a new access token, and if SIMPLE_JWT rotates refresh tokens, updates cookie.
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/auth/register/:
+    post:
+      operationId: api_auth_register_create
+      description: |-
+        Register a new user, set the refresh token in an HttpOnly cookie and
+        return an access token in the response body.
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Register'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Register'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Register'
+          description: ''
+  /api/auth/roles/:
+    get:
+      operationId: api_auth_roles_list
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Role'
+          description: ''
+    post:
+      operationId: api_auth_roles_create
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Role'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Role'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Role'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+          description: ''
+  /api/auth/roles/{id}/:
+    get:
+      operationId: api_auth_roles_retrieve
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this role.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+          description: ''
+    put:
+      operationId: api_auth_roles_update
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this role.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Role'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Role'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Role'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+          description: ''
+    patch:
+      operationId: api_auth_roles_partial_update
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this role.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRole'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRole'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRole'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+          description: ''
+    delete:
+      operationId: api_auth_roles_destroy
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this role.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/auth/roles/{id}/add-user/:
+    post:
+      operationId: api_auth_roles_add_user_create
+      description: |-
+        POST /roles/{pk}/add-user/
+        Body JSON: { "user_id": <int> }
+        Idempotent: if mapping exists, returns 200 with role data.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this role.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Role'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Role'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Role'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+          description: ''
+  /api/auth/roles/{id}/remove-user/:
+    post:
+      operationId: api_auth_roles_remove_user_create
+      description: |-
+        POST /roles/{pk}/remove-user/
+        Body JSON: { "user_id": <int> }
+        If mapping doesn't exist, returns 204 No Content (idempotent).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this role.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Role'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Role'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Role'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+          description: ''
+  /api/auth/roles/{id}/users/:
+    get:
+      operationId: api_auth_roles_users_retrieve
+      description: |-
+        GET /roles/{pk}/users/
+        Returns list of users in this role.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this role.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+          description: ''
+  /api/auth/users/:
+    get:
+      operationId: api_auth_users_list
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Users'
+          description: ''
+    post:
+      operationId: api_auth_users_create
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Users'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Users'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Users'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Users'
+          description: ''
+  /api/auth/users/{id}/:
+    get:
+      operationId: api_auth_users_retrieve
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Users'
+          description: ''
+    put:
+      operationId: api_auth_users_update
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Users'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Users'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Users'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Users'
+          description: ''
+    patch:
+      operationId: api_auth_users_partial_update
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUsers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUsers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUsers'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Users'
+          description: ''
+    delete:
+      operationId: api_auth_users_destroy
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/auth/users/{id}/archive-user/:
+    post:
+      operationId: api_auth_users_archive_user_create
+      description: POST /users/{pk}/archive-user/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Users'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Users'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Users'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Users'
+          description: ''
+  /api/auth/users/{id}/unarchive-user/:
+    post:
+      operationId: api_auth_users_unarchive_user_create
+      description: POST /users/{pk}/unarchive-user/
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Users'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Users'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Users'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Users'
+          description: ''
+  /api/employee/asset_assignments/:
+    get:
+      operationId: api_employee_asset_assignments_list
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AssetAssignmentUpdate'
+          description: ''
+    post:
+      operationId: api_employee_asset_assignments_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssetAssignmentCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AssetAssignmentCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AssetAssignmentCreate'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssetAssignmentCreate'
+          description: ''
+  /api/employee/asset_assignments/{id}/:
+    get:
+      operationId: api_employee_asset_assignments_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this asset assignment.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssetAssignmentUpdate'
+          description: ''
+    put:
+      operationId: api_employee_asset_assignments_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this asset assignment.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssetAssignmentUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AssetAssignmentUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AssetAssignmentUpdate'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssetAssignmentUpdate'
+          description: ''
+    patch:
+      operationId: api_employee_asset_assignments_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this asset assignment.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAssetAssignmentUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAssetAssignmentUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAssetAssignmentUpdate'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssetAssignmentUpdate'
+          description: ''
+    delete:
+      operationId: api_employee_asset_assignments_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this asset assignment.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/employee/assets/:
+    get:
+      operationId: api_employee_assets_list
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Asset'
+          description: ''
+    post:
+      operationId: api_employee_assets_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Asset'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Asset'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Asset'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+          description: ''
+  /api/employee/assets/{id}/:
+    get:
+      operationId: api_employee_assets_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this asset.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+          description: ''
+    put:
+      operationId: api_employee_assets_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this asset.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Asset'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Asset'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Asset'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+          description: ''
+    patch:
+      operationId: api_employee_assets_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this asset.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAsset'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAsset'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAsset'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+          description: ''
+    delete:
+      operationId: api_employee_assets_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this asset.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/employee/checklists/:
+    get:
+      operationId: api_employee_checklists_list
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EmployeeOnboardingChecklist'
+          description: ''
+    post:
+      operationId: api_employee_checklists_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeOnboardingChecklist'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EmployeeOnboardingChecklist'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmployeeOnboardingChecklist'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeOnboardingChecklist'
+          description: ''
+  /api/employee/checklists/{id}/:
+    get:
+      operationId: api_employee_checklists_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this employee onboarding checklist.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeOnboardingChecklist'
+          description: ''
+    put:
+      operationId: api_employee_checklists_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this employee onboarding checklist.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeOnboardingChecklist'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EmployeeOnboardingChecklist'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmployeeOnboardingChecklist'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeOnboardingChecklist'
+          description: ''
+    patch:
+      operationId: api_employee_checklists_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this employee onboarding checklist.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEmployeeOnboardingChecklist'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEmployeeOnboardingChecklist'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEmployeeOnboardingChecklist'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeOnboardingChecklist'
+          description: ''
+    delete:
+      operationId: api_employee_checklists_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this employee onboarding checklist.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/employee/employees/:
+    get:
+      operationId: api_employee_employees_list
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - in: query
+        name: name__icontains
+        schema:
+          type: string
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FullEmployee'
+          description: ''
+    post:
+      operationId: api_employee_employees_create
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FullEmployee'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FullEmployee'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FullEmployee'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FullEmployee'
+          description: ''
+  /api/employee/employees/{id}/:
+    get:
+      operationId: api_employee_employees_retrieve
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this employee.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FullEmployee'
+          description: ''
+    put:
+      operationId: api_employee_employees_update
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this employee.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FullEmployee'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FullEmployee'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FullEmployee'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FullEmployee'
+          description: ''
+    patch:
+      operationId: api_employee_employees_partial_update
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this employee.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedFullEmployee'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedFullEmployee'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedFullEmployee'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FullEmployee'
+          description: ''
+    delete:
+      operationId: api_employee_employees_destroy
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this employee.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/employee/employees/{id}/offboard/:
+    post:
+      operationId: api_employee_employees_offboard_create
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this employee.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FullEmployee'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FullEmployee'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FullEmployee'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FullEmployee'
+          description: ''
+  /api/employee/employees/{id}/reactivate/:
+    post:
+      operationId: api_employee_employees_reactivate_create
+      description: |-
+        Mixin to add to viewset. Use together with permission_classes = [HasActionPermission, ...]
+        Example:
+          permission_required = {
+             'list': 'employee.view',
+             'retrieve': 'employee.view',
+             'create': 'employee.add',
+             'update': 'employee.change',
+             'partial_update': 'employee.change',
+             'destroy': 'employee.delete',
+          }
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this employee.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FullEmployee'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FullEmployee'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FullEmployee'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FullEmployee'
+          description: ''
+  /api/employee/onboardings/:
+    get:
+      operationId: api_employee_onboardings_list
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EmployeeOnboarding'
+          description: ''
+    post:
+      operationId: api_employee_onboardings_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeOnboarding'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EmployeeOnboarding'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmployeeOnboarding'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeOnboarding'
+          description: ''
+  /api/employee/onboardings/{id}/:
+    get:
+      operationId: api_employee_onboardings_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this employee onboarding.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeOnboarding'
+          description: ''
+    put:
+      operationId: api_employee_onboardings_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this employee onboarding.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeOnboarding'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EmployeeOnboarding'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmployeeOnboarding'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeOnboarding'
+          description: ''
+    patch:
+      operationId: api_employee_onboardings_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this employee onboarding.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEmployeeOnboarding'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEmployeeOnboarding'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEmployeeOnboarding'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeOnboarding'
+          description: ''
+    delete:
+      operationId: api_employee_onboardings_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this employee onboarding.
+        required: true
+      tags:
+      - api
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+components:
+  schemas:
+    Asset:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        description:
+          type: string
+        serial_number:
+          type: string
+          nullable: true
+          maxLength: 100
+        asset_tag:
+          type: string
+          nullable: true
+          maxLength: 100
+        model_number:
+          type: string
+          nullable: true
+          maxLength: 100
+        brand:
+          type: string
+          nullable: true
+          maxLength: 100
+        purchase_date:
+          type: string
+          format: date
+          nullable: true
+        purchase_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+        vendor:
+          type: string
+          maxLength: 200
+        condition:
+          type: string
+          maxLength: 20
+        warranty_expiry:
+          type: string
+          format: date
+          nullable: true
+        notes:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - category
+      - created_at
+      - id
+      - name
+      - updated_at
+    AssetAssignment:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        employee:
+          type: integer
+        asset:
+          type: integer
+        assigned_on:
+          type: string
+          format: date
+          readOnly: true
+        returned_on:
+          type: string
+          format: date
+          nullable: true
+        notes:
+          type: string
+      required:
+      - asset
+      - assigned_on
+      - employee
+      - id
+    AssetAssignmentCreate:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        employee:
+          type: integer
+        asset:
+          type: integer
+        assigned_on:
+          type: string
+          format: date
+          readOnly: true
+        returned_on:
+          type: string
+          format: date
+          nullable: true
+        notes:
+          type: string
+      required:
+      - asset
+      - assigned_on
+      - employee
+      - id
+    AssetAssignmentUpdate:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        employee:
+          type: integer
+          readOnly: true
+        asset:
+          type: integer
+          readOnly: true
+        assigned_on:
+          type: string
+          format: date
+          readOnly: true
+        returned_on:
+          type: string
+          format: date
+          nullable: true
+        notes:
+          type: string
+      required:
+      - asset
+      - assigned_on
+      - employee
+      - id
+    CategoryEnum:
+      enum:
+      - electronics
+      - furniture
+      - access
+      - uniform
+      - other
+      type: string
+      description: |-
+        * `electronics` - Electronics
+        * `furniture` - Furniture
+        * `access` - Access Card / Keys
+        * `uniform` - Uniform
+        * `other` - Other
+    EmployeeOnboarding:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        employee:
+          type: integer
+        employee_name:
+          type: string
+          readOnly: true
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        onboarding_completed:
+          type: boolean
+        duration:
+          type: string
+          readOnly: true
+        checklists:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmployeeOnboardingChecklist'
+      required:
+      - checklists
+      - duration
+      - employee
+      - employee_name
+      - end_date
+      - id
+      - start_date
+    EmployeeOnboardingChecklist:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        activity:
+          type: string
+          maxLength: 300
+        scheduled_date:
+          type: string
+          format: date
+        completed:
+          type: boolean
+        responsible:
+          type: integer
+        responsible_name:
+          type: string
+          readOnly: true
+        employee_onboarding:
+          type: integer
+          writeOnly: true
+      required:
+      - activity
+      - employee_onboarding
+      - id
+      - responsible
+      - responsible_name
+      - scheduled_date
+    FullEmployee:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user_id:
+          type: integer
+          writeOnly: true
+          nullable: true
+        name:
+          type: string
+          maxLength: 225
+        position:
+          type: string
+          maxLength: 150
+        phone_number:
+          type: string
+          nullable: true
+          maxLength: 50
+        department:
+          type: string
+          maxLength: 150
+        address:
+          type: string
+          nullable: true
+          maxLength: 255
+        work_location:
+          type: string
+          nullable: true
+          maxLength: 150
+        tax_info:
+          type: string
+          nullable: true
+          maxLength: 150
+        asset_assignments:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssetAssignment'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - asset_assignments
+      - created_at
+      - department
+      - id
+      - name
+      - position
+    PatchedAsset:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        description:
+          type: string
+        serial_number:
+          type: string
+          nullable: true
+          maxLength: 100
+        asset_tag:
+          type: string
+          nullable: true
+          maxLength: 100
+        model_number:
+          type: string
+          nullable: true
+          maxLength: 100
+        brand:
+          type: string
+          nullable: true
+          maxLength: 100
+        purchase_date:
+          type: string
+          format: date
+          nullable: true
+        purchase_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+        vendor:
+          type: string
+          maxLength: 200
+        condition:
+          type: string
+          maxLength: 20
+        warranty_expiry:
+          type: string
+          format: date
+          nullable: true
+        notes:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedAssetAssignmentUpdate:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        employee:
+          type: integer
+          readOnly: true
+        asset:
+          type: integer
+          readOnly: true
+        assigned_on:
+          type: string
+          format: date
+          readOnly: true
+        returned_on:
+          type: string
+          format: date
+          nullable: true
+        notes:
+          type: string
+    PatchedEmployeeOnboarding:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        employee:
+          type: integer
+        employee_name:
+          type: string
+          readOnly: true
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        onboarding_completed:
+          type: boolean
+        duration:
+          type: string
+          readOnly: true
+        checklists:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmployeeOnboardingChecklist'
+    PatchedEmployeeOnboardingChecklist:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        activity:
+          type: string
+          maxLength: 300
+        scheduled_date:
+          type: string
+          format: date
+        completed:
+          type: boolean
+        responsible:
+          type: integer
+        responsible_name:
+          type: string
+          readOnly: true
+        employee_onboarding:
+          type: integer
+          writeOnly: true
+    PatchedFullEmployee:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user_id:
+          type: integer
+          writeOnly: true
+          nullable: true
+        name:
+          type: string
+          maxLength: 225
+        position:
+          type: string
+          maxLength: 150
+        phone_number:
+          type: string
+          nullable: true
+          maxLength: 50
+        department:
+          type: string
+          maxLength: 150
+        address:
+          type: string
+          nullable: true
+          maxLength: 255
+        work_location:
+          type: string
+          nullable: true
+          maxLength: 150
+        tax_info:
+          type: string
+          nullable: true
+          maxLength: 150
+        asset_assignments:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssetAssignment'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedPermission:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        codename:
+          type: string
+          maxLength: 150
+        name:
+          type: string
+          maxLength: 255
+    PatchedRole:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 150
+        description:
+          type: string
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Permission'
+          readOnly: true
+        permission_ids:
+          type: array
+          items:
+            type: integer
+            writeOnly: true
+          writeOnly: true
+        users:
+          type: string
+          readOnly: true
+    PatchedUsers:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          title: Email address
+          maxLength: 254
+        name:
+          type: string
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+        roles:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+          title: Active
+          description: Designates whether this user should be treated as active. Unselect
+            this instead of deleting accounts.
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+    Permission:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        codename:
+          type: string
+          maxLength: 150
+        name:
+          type: string
+          maxLength: 255
+      required:
+      - codename
+      - id
+      - name
+    Register:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          title: Email address
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+        is_active:
+          type: boolean
+          title: Active
+          description: Designates whether this user should be treated as active. Unselect
+            this instead of deleting accounts.
+        date_joined:
+          type: string
+          format: date-time
+      required:
+      - email
+      - id
+      - password
+    Role:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 150
+        description:
+          type: string
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Permission'
+          readOnly: true
+        permission_ids:
+          type: array
+          items:
+            type: integer
+            writeOnly: true
+          writeOnly: true
+        users:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - name
+      - permission_ids
+      - permissions
+      - users
+    TokenObtainPair:
+      type: object
+      properties:
+        email:
+          type: string
+          writeOnly: true
+        password:
+          type: string
+          writeOnly: true
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          readOnly: true
+      required:
+      - access
+      - email
+      - password
+      - refresh
+    Users:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          title: Email address
+          maxLength: 254
+        name:
+          type: string
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+        roles:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+          title: Active
+          description: Designates whether this user should be treated as active. Unselect
+            this instead of deleting accounts.
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - date_joined
+      - email
+      - id
+      - is_active
+      - roles
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
